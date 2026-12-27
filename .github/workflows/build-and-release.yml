@@ -60,8 +60,8 @@ jobs:
         if: env.KERNEL_MODE == 'build'
         run: |
           cd linux
-          git fetch origin
-          git checkout ${{ env.KERNEL_BRANCH }}
+          git fetch --depth 1 origin ${{ env.KERNEL_BRANCH }}
+          git checkout FETCH_HEAD
           
       - name: Build kernel
         if: env.KERNEL_MODE == 'build'
